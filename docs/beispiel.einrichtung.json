@@ -1,0 +1,475 @@
+{
+ "app": "einrichtungsplaner",
+ "v": 1,
+ "name": "Beispielzimmer",
+ "room": {
+  "points": [
+   [
+    0,
+    0
+   ],
+   [
+    420,
+    0
+   ],
+   [
+    420,
+    380
+   ],
+   [
+    0,
+    380
+   ]
+  ],
+  "walls": [
+   {
+    "paint": {
+     "hex": "#f3f1ec",
+     "name": "Kalkweiß",
+     "code": "",
+     "src": "",
+     "finish": "matt"
+    },
+    "design": []
+   },
+   {
+    "paint": {
+     "hex": "#f3f1ec",
+     "name": "Kalkweiß",
+     "code": "",
+     "src": "",
+     "finish": "matt"
+    },
+    "design": [
+     {
+      "id": "ve7ikhm",
+      "type": "split_h",
+      "paint": {
+       "hex": "#9ca88c",
+       "name": "Salbei",
+       "code": "",
+       "src": "",
+       "finish": "matt"
+      },
+      "z": 110,
+      "side": "below"
+     }
+    ]
+   },
+   {
+    "paint": {
+     "hex": "#f3f1ec",
+     "name": "Kalkweiß",
+     "code": "",
+     "src": "",
+     "finish": "matt"
+    },
+    "design": []
+   },
+   {
+    "paint": {
+     "hex": "#e3d8c6",
+     "name": "Kaschmir",
+     "code": "",
+     "src": "",
+     "finish": "matt"
+    },
+    "design": []
+   }
+  ],
+  "height": 250,
+  "slopes": [],
+  "openings": [
+   {
+    "id": "xhog69j",
+    "type": "window",
+    "wall": 2,
+    "offset": 150,
+    "width": 130,
+    "zb": 85,
+    "zt": 215,
+    "label": "",
+    "depth": 22,
+    "splay": 0,
+    "hinge": "left",
+    "swing": "in",
+    "style": "single",
+    "count": 1,
+    "beam": 10,
+    "beamDepth": 16,
+    "length": 120,
+    "sillWall": 90,
+    "sillReveal": 16,
+    "revealPaint": null,
+    "leafHex": "#f2f1ec"
+   },
+   {
+    "id": "woamzsj",
+    "type": "door",
+    "wall": 0,
+    "offset": 30,
+    "width": 85,
+    "zb": 0,
+    "zt": 201,
+    "label": "",
+    "depth": 0,
+    "splay": 0,
+    "hinge": "left",
+    "swing": "in",
+    "style": "single",
+    "count": 1,
+    "beam": 10,
+    "beamDepth": 16,
+    "length": 120,
+    "sillWall": 90,
+    "sillReveal": 16,
+    "revealPaint": null,
+    "leafHex": "#f2f1ec"
+   }
+  ],
+  "ceilPaint": {
+   "hex": "#f3f1ec",
+   "name": "Kalkweiß",
+   "code": "",
+   "src": "Grundfarben",
+   "finish": "matt"
+  },
+  "ceilDesign": [],
+  "floor": {
+   "type": "eiche_hell",
+   "hex": null
+  },
+  "frameHex": "#f4f4f1"
+ },
+ "items": [
+  {
+   "id": "jrh1aes",
+   "kind": "furniture",
+   "model": "bed140",
+   "name": "Bett 140×200 mit Matratze",
+   "x": 345,
+   "y": 107,
+   "rot": 0,
+   "z": 0,
+   "w": 146,
+   "d": 210,
+   "h": 30,
+   "shape": "rect",
+   "color": "#ecebe6",
+   "color2": "#f1efe9",
+   "opts": {
+    "style": "kopfteil",
+    "mh": 20,
+    "headH": 90,
+    "pillows": 2
+   }
+  },
+  {
+   "id": "4l5no22",
+   "kind": "furniture",
+   "model": "nightstand",
+   "name": "Nachttisch",
+   "x": 249,
+   "y": 18,
+   "rot": 0,
+   "z": 0,
+   "w": 40,
+   "d": 35,
+   "h": 55,
+   "shape": "rect",
+   "color": "#ecebe6",
+   "color2": "#ecebe6",
+   "opts": {
+    "drawers": 1,
+    "cols": 1
+   }
+  },
+  {
+   "id": "ufos38b",
+   "kind": "lamp",
+   "model": "lamp_table",
+   "name": "Tischlampe",
+   "x": 249,
+   "y": 18,
+   "rot": 0,
+   "z": 55,
+   "w": 25,
+   "d": 25,
+   "h": 45,
+   "shape": "round",
+   "color": "#f1f0ec",
+   "color2": "#d6ccbb",
+   "opts": {},
+   "on": true,
+   "lm": 250,
+   "kelvin": 2200,
+   "mode": "weiss",
+   "rgb": "#ff9a3c",
+   "tilt": 0,
+   "ceil": false
+  },
+  {
+   "id": "7001iiq",
+   "kind": "furniture",
+   "model": "art",
+   "name": "Bild mit Rahmen 50×70",
+   "x": 345,
+   "y": 2,
+   "rot": 0,
+   "z": 120,
+   "w": 50,
+   "d": 3,
+   "h": 70,
+   "shape": "rect",
+   "color": "#1f1f1f",
+   "color2": "#f6f4ef",
+   "opts": {
+    "fw": 2.5,
+    "mat": 6,
+    "motif": "abstrakt"
+   }
+  },
+  {
+   "id": "neoh8c6",
+   "kind": "furniture",
+   "model": "pax",
+   "name": "PAX Kleiderschrank (konfigurierbar)",
+   "x": 31,
+   "y": 185,
+   "rot": 270,
+   "z": 0,
+   "w": 150,
+   "d": 60,
+   "h": 236,
+   "shape": "rect",
+   "color": "#ecebe6",
+   "color2": "#ecebe6",
+   "opts": {},
+   "pax": {
+    "h": 236,
+    "d": 58,
+    "sections": [
+     {
+      "w": 100,
+      "parts": [
+       {
+        "t": "drawer",
+        "z": 3
+       },
+       {
+        "t": "drawer",
+        "z": 20
+       },
+       {
+        "t": "shelf",
+        "z": 40
+       },
+       {
+        "t": "rail",
+        "z": 190
+       },
+       {
+        "t": "shelf",
+        "z": 200
+       }
+      ]
+     },
+     {
+      "w": 50,
+      "parts": [
+       {
+        "t": "shelf",
+        "z": 40
+       },
+       {
+        "t": "shelf",
+        "z": 80
+       },
+       {
+        "t": "shelf",
+        "z": 120
+       },
+       {
+        "t": "shelf",
+        "z": 160
+       },
+       {
+        "t": "shelf",
+        "z": 200
+       }
+      ]
+     }
+    ],
+    "front": "hinged",
+    "style": "glatt",
+    "open": false
+   }
+  },
+  {
+   "id": "ytacuac",
+   "kind": "furniture",
+   "model": "alex132",
+   "name": "ALEX Schreibtisch 132×58",
+   "x": 205,
+   "y": 349,
+   "rot": 180,
+   "z": 0,
+   "w": 132,
+   "d": 58,
+   "h": 76,
+   "shape": "rect",
+   "color": "#ecebe6",
+   "color2": "#ecebe6",
+   "opts": {}
+  },
+  {
+   "id": "mb3l9x8",
+   "kind": "furniture",
+   "model": "office_chair",
+   "name": "Bürostuhl",
+   "x": 205,
+   "y": 280,
+   "rot": 0,
+   "z": 0,
+   "w": 62,
+   "d": 62,
+   "h": 100,
+   "shape": "rect",
+   "color": "#2e2f31",
+   "color2": "#45484c",
+   "opts": {}
+  },
+  {
+   "id": "0rgv8i4",
+   "kind": "furniture",
+   "model": "rug",
+   "name": "Teppich",
+   "x": 165,
+   "y": 175,
+   "rot": 0,
+   "z": 0,
+   "w": 200,
+   "d": 140,
+   "h": 1,
+   "shape": "rect",
+   "color": "#d6ccbb",
+   "color2": "#ecebe6",
+   "opts": {}
+  },
+  {
+   "id": "piyhi40",
+   "kind": "furniture",
+   "model": "plant_monstera",
+   "name": "Monstera",
+   "x": 60,
+   "y": 330,
+   "rot": 0,
+   "z": 0,
+   "w": 70,
+   "d": 70,
+   "h": 120,
+   "shape": "round",
+   "color": "#b5653f",
+   "color2": "#ecebe6",
+   "opts": {
+    "species": "monstera"
+   }
+  },
+  {
+   "id": "z17esqa",
+   "kind": "lamp",
+   "model": "lamp_ceiling",
+   "name": "Deckenleuchte",
+   "x": 210,
+   "y": 190,
+   "rot": 0,
+   "z": 0,
+   "w": 40,
+   "d": 40,
+   "h": 10,
+   "shape": "round",
+   "color": "#f1f0ec",
+   "color2": "#d6ccbb",
+   "opts": {},
+   "on": false,
+   "lm": 1500,
+   "kelvin": 3000,
+   "mode": "weiss",
+   "rgb": "#ff9a3c",
+   "tilt": 0,
+   "ceil": true
+  },
+  {
+   "id": "p21oqvb",
+   "kind": "lamp",
+   "model": "lamp_floor",
+   "name": "Stehlampe",
+   "x": 398,
+   "y": 250,
+   "rot": 0,
+   "z": 0,
+   "w": 40,
+   "d": 40,
+   "h": 160,
+   "shape": "round",
+   "color": "#f1f0ec",
+   "color2": "#d6ccbb",
+   "opts": {},
+   "on": true,
+   "lm": 800,
+   "kelvin": 2700,
+   "mode": "weiss",
+   "rgb": "#ff9a3c",
+   "tilt": 0,
+   "ceil": false
+  }
+ ],
+ "light": {
+  "lat": 52.52,
+  "lon": 13.405,
+  "place": "Berlin",
+  "north": 0,
+  "date": "2026-03-21",
+  "time": 960,
+  "weather": "partly",
+  "glass": 0.7
+ },
+ "templates": [],
+ "paintCalc": {
+  "mlPerM2": 120,
+  "coats": 2
+ },
+ "variants": [],
+ "lightScenes": [
+  {
+   "id": "abend",
+   "name": "Abends gemütlich",
+   "lamps": {
+    "lamps": {
+     "ufos38b": {
+      "on": true,
+      "lm": 250,
+      "kelvin": 2200,
+      "mode": "weiss",
+      "rgb": "#ff9a3c"
+     },
+     "z17esqa": {
+      "on": false,
+      "lm": 1500,
+      "kelvin": 3000,
+      "mode": "weiss",
+      "rgb": "#ff9a3c"
+     },
+     "p21oqvb": {
+      "on": true,
+      "lm": 800,
+      "kelvin": 2700,
+      "mode": "weiss",
+      "rgb": "#ff9a3c"
+     }
+    }
+   }
+  }
+ ],
+ "views": []
+}

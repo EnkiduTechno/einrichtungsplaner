@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Einrichtungsplaner</title>
+<meta name="description" content="Raum planen, Wandfarben unter echtem Tages- und Lampenlicht ansehen und Möbel stellen. Kostenlos, Open Source, läuft komplett im Browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23262626'/%3E%3Cpath d='M7 25V14l9-7 9 7v11z' fill='none' stroke='%23efefed' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12 25v-7h8v7' fill='%23efefed'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><h1>Einrichtungsplaner</h1></div>
+    <input id="projName" class="projname" aria-label="Projektname" maxlength="80">
+    <span class="status" id="status">Im Browser gespeichert</span>
+    <span class="spacer"></span>
+    <div class="tools">
+      <div class="menu">
+        <button class="btn" id="fileBtn" aria-haspopup="true" aria-expanded="false">Datei ▾</button>
+        <div class="menu-list" id="fileMenu" hidden role="menu">
+          <button role="menuitem" data-act="newProject">Neuer Raum…</button>
+          <button role="menuitem" data-act="openFile">Projekt öffnen… <kbd>auch Akustikplaner</kbd></button>
+          <button role="menuitem" data-act="saveFile">Projekt speichern <kbd>⌘ S</kbd></button>
+          <hr>
+          <button role="menuitem" data-act="shareLink">Link zum Teilen kopieren</button>
+          <button role="menuitem" data-act="exportImage">Grundriss als Bild speichern</button>
+          <button role="menuitem" data-act="export3d">3D-Ansicht als Bild speichern</button>
+        </div>
+      </div>
+      <button class="btn" data-act="variants" title="Ideen speichern und vergleichen">Varianten</button>
+      <button class="btn" id="undoBtn" title="Rückgängig (⌘ Z)" disabled>Rückgängig</button>
+      <button class="btn" id="redoBtn" title="Wiederholen (⌘ ⇧ Z)" disabled>Wiederholen</button>
+      <button class="btn" id="themeBtn" title="Hell / dunkel" aria-label="Hell und dunkel umschalten">◐</button>
+      <button class="btn" id="helpBtn">Hilfe</button>
+    </div>
+  </header>
+
+  <div class="work">
+    <section class="stage" aria-label="Zeichnung">
+      <div class="viewbar">
+        <div class="seg" role="group" aria-label="Ansicht">
+          <button data-mode="plan" aria-pressed="false">Grundriss</button>
+          <button data-mode="3d" aria-pressed="false">3D</button>
+          <button data-mode="split" aria-pressed="true">Beides</button>
+          <button data-mode="wall" aria-pressed="false" title="Eine Wand frontal ansehen und gestalten">Wand gestalten</button>
+        </div>
+        <div class="vb-group">
+          <button class="btn small" id="zoomOut" aria-label="Verkleinern">−</button>
+          <button class="btn small" id="zoomFit">Einpassen</button>
+          <button class="btn small" id="zoomIn" aria-label="Vergrößern">+</button>
+        </div>
+        <div class="vb-group" id="snapGroup">
+          <span class="vb-label">Raster</span>
+          <select class="mini" id="snapSel" aria-label="Einrasten"></select>
+        </div>
+        <label class="chip" id="dimsChip"><input type="checkbox" id="ly-dims"> Abstände</label>
+        <label class="chip" id="checksChip"><input type="checkbox" id="ly-checks"> Prüfen</label>
+        <span class="vb-group" id="mapGroup"><span class="vb-label">Lichtkarte</span><select class="mini" id="mapSel" aria-label="Lichtkarte"><option value="">aus</option><option value="now">Tageslicht jetzt</option><option value="hours">Sonnenstunden am Tag</option></select></span>
+      </div>
+      <div class="views" id="views" data-mode="split">
+        <div class="pane" id="planWrap">
+          <div class="planbox" id="planBox">
+            <svg id="plan" role="img" aria-label="Grundriss"></svg>
+            <div class="pane-note" id="coords"></div>
+            <div class="maplegend" id="mapLegend" hidden></div>
+            <div class="pane-tip">Ziehen verschiebt · Griffe drehen und ändern die Größe · Mausrad zoomt · leere Fläche ziehen schiebt die Ansicht</div>
+            <div class="drawbar" id="drawbar" hidden></div>
+          </div>
+        </div>
+        <div class="pane" id="wallWrap" hidden>
+          <div class="wvbar"><button class="btn small" data-act="wvPrev" aria-label="Vorige Fläche">‹</button><button class="btn small" data-act="wvNext" aria-label="Nächste Fläche">›</button><button class="btn small" data-act="gallery" title="Alle Bilder dieser Wand ordentlich anordnen">Galeriewand anordnen</button><span class="hint">Farbfelder und Bilder ziehen, Griffe ändern die Größe. Rastet an Fenstern, Türen, Möbeln und 150 cm Bildmitte ein.</span></div>
+          <div class="planbox" id="wallBox"><svg id="wallsvg" role="img" aria-label="Wandansicht"></svg></div>
+        </div>
+        <div class="pane" id="threeWrap">
+          <div class="lightbar" id="lightbar"></div>
+          <div class="pane" style="position:relative;min-height:0">
+            <canvas id="three" aria-label="3D-Ansicht"></canvas>
+            <div class="pane-tip">Ziehen dreht · Shift-Ziehen verschiebt · Mausrad zoomt · Klick wählt Wand oder Möbel</div>
+          </div>
+        </div>
+        <div class="brushbar" id="brushbar" hidden></div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Eigenschaften">
+      <div class="inspector" id="inspector"></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="room" aria-selected="true">Raum</button>
+        <button role="tab" data-tab="openings" aria-selected="false">Fenster &amp; Türen</button>
+        <button role="tab" data-tab="colors" aria-selected="false">Farben</button>
+        <button role="tab" data-tab="add" aria-selected="false">Möbel</button>
+        <button role="tab" data-tab="light" aria-selected="false">Licht</button>
+      </div>
+      <div class="tabbody" id="tabbody"></div>
+    </aside>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".json,application/json" hidden>
+<input type="file" id="imgInput" accept="image/*" hidden>
+<input type="file" id="paletteInput" accept=".json,.csv,.tsv,.txt,application/json,text/csv,text/plain" hidden>
+<div class="dropveil" id="dropveil" hidden><div>Projektdatei oder Farbpalette hier ablegen</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+<noscript><p style="padding:20px">Der Einrichtungsplaner braucht JavaScript.</p></noscript>
+
+<script src="vendor/three.iife.min.js"></script>
+<script src="js/util.js"></script>
+<script src="js/color.js"></script>
+<script src="js/geom.js"></script>
+<script src="js/sun.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/palettes.js"></script>
+<script src="js/project.js"></script>
+<script src="js/design.js"></script>
+<script src="js/spectral.js"></script>
+<script src="js/pax.js"></script>
+<script src="js/decor.js"></script>
+<script src="js/checks.js"></script>
+<script src="js/variants.js"></script>
+<script src="js/lightmap.js"></script>
+<script src="js/lightmodel.js"></script>
+<script src="js/textures.js"></script>
+<script src="js/furniture3d.js"></script>
+<script src="js/scene3d.js"></script>
+<script src="js/denoise.js"></script>
+<script src="js/view3d.js"></script>
+<script src="js/app.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/colors.js"></script>
+<script src="js/lightbar.js"></script>
+<script src="js/wallview.js"></script>
+<script src="js/compare.js"></script>
+<script>RP.app.start();</script>
+</body>
+</html>
